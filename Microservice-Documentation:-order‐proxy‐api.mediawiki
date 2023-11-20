@@ -1,0 +1,17 @@
+## Overview
+
+The Order Proxy API is a sample application designed for demonstration purposes.
+
+The order proxy API is responsible for receiving orders from the order management API and sending them to the providers.
+While the order management API manages the order and sub-orders to the different providers that are involved, 
+the order proxy manages the different interfaces that those providers expose.
+
+__TOC__
+
+1. Introduction
+
+1. Architecture Overview
+
+1. Functionality 
+
+1.1 Key features
