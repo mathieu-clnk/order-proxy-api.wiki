@@ -1,5 +1,3 @@
-## Overview
-
 The Order Proxy API is a sample application designed for demonstration purposes.
 
 The order proxy API is responsible for receiving orders from the order management API and sending them to the providers.
@@ -8,10 +6,40 @@ the order proxy manages the different interfaces that those providers expose.
 
 __TOC__
 
-1. Introduction
+=Introduction=
 
-1. Architecture Overview
+=Architecture Overview=
 
-1. Functionality 
+=Functionality =
 
-1.1 Key features
+==Key features==
+
+==Communication Protocols==
+Detail the communication protocols used by the microservice, including any APIs, message queues, or other communication mechanisms.
+
+=Data Flow=
+Explain how data flows through the microservice, including input, processing, and output stages.
+
+=Integration Points=
+Identify and describe the integration points with other microservices or components in the distributed application.
+
+=Error Handling=
+Explain the approach to error handling within the microservice, including error codes, logging, and error recovery mechanisms.
+
+=Scalability and Resilience=
+Detail how the microservice scales horizontally and handles failures or disruptions in the environment.
+
+=Deployment Considerations=
+Discuss considerations for deploying the microservice, including deployment models, environments, and dependencies.
+
+=Monitoring and Logging=
+Outline the monitoring and logging mechanisms in place for the microservice to ensure visibility into its performance and health.
+
+=Security=
+Describe the security measures implemented in the microservice, including authentication, authorization, and data protection.
+
+=Dependencies=
+List and briefly describe any external dependencies or services required for the microservice to function.
+
+=Conclusion=
+Summarize key points and provide any additional insights or considerations for developers, operators, or anyone interacting with the microservice.
