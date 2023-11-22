@@ -1,6 +1,6 @@
 __TOC__
 
-= Overview =
+=Overview=
 
 The Order Proxy API is a sample application designed for demonstration purposes.
 
@@ -8,7 +8,7 @@ The order proxy API is responsible for receiving orders from the order managemen
 While the order management API manages the order and sub-orders to the different providers that are involved, 
 the order proxy manages the different interfaces that those providers expose.
 
-== Order platform architecture ==
+==Order platform architecture==
 
 The `order-proxy-api` service is part of an online shopping platform.
 The order management domain contains multiple services to create an order, 
@@ -29,11 +29,11 @@ To prevent orders that are submitted by the customers to fail when a provider is
 - `storage-blob-api`: this API store messages to a `Azure Blob storage account`.
 - `otto-order-ui`: this UI helps an operator processing orders that have been missed.
 
-=== Order Management ===
+===Order Management===
 
 All orders are managed by the `order-management-api`. Operations are exclusively submitted from this `API`.
 
-=== Order Proxy ===
+===Order Proxy===
 
 The `order-proxy-api` is used to improve the fault tolerence of services by using multiple development patterns:
 * [Circuit breaker](https://en.wikipedia.org/wiki/Circuit_breaker_design_pattern): This is used to fail fast on the `read` operations.
@@ -54,14 +54,14 @@ The operations that alterate the data cannot use a replica. However `write` oper
   * `update`: This operation updates an existing order. This operation must take into account that the order already exists and ensure the latest operation performed by the end user is written.
   * `cancel`: This operation cancels an oder. This operation must take into account that the order already exists. This operation takes predecense on any `update`.
 
-=== Providers ===
+===Providers===
 
 The platform is working with two providers: `Mira` and `Otto` 
 They have their own `API` to manage orders:
 * The `mira-order-api` is used to submit order to `Mira` provider. `Mira` hasn't a fallback mechanism. If the `API` is not available, orders must be resent later.
 * The `otto-order-api` is used to submit order to `Otto` provider. The `otto-order-ui` is a Web application that allows `Otto`'s employees to view orders that were not sent in the system.
 
-=== Fallback ===
+===Fallback===
 
 Two different `API` have been implemented for the fallback as the providers do not have the same way to recover missed orders.
 * `storage-queue-api`: This `API` provide a unified interface to publish and consume messages into a `queue`. 
@@ -70,12 +70,12 @@ This `API` avoid other application to load unnecessary `SDK` and manage a third-
 * `storage-blob-api`: This `API` provide a unified interface to persist file into a `Blob storage`. 
 As the previous `API`, this avoids other application to load unnecessary `SDK` and manage a third-party authentication.
 
-== Infrastructure ==
+==Infrastructure==
 
 The order management platform is running in Kubernetes to levarage the scalability and elasticity that such business is requiring.
 It also uses public cloud provider resources such as Azure Storage account or Azure Key Vault.
 
-=== Security ===
+===Security===
 
 While the frontend services are requesting an authentication, the backend services that are not directly accessible by the end-users are designed differently.
 
