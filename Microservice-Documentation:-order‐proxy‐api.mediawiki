@@ -8,7 +8,7 @@ The order proxy API is responsible for receiving orders from the order managemen
 While the order management API manages the order and sub-orders to the different providers that are involved, 
 the order proxy manages the different interfaces that those providers expose.
 
-== Order platform architecture=
+== Order platform architecture ==
 
 The `order-proxy-api` service is part of an online shopping platform.
 The order management domain contains multiple services to create an order, 
