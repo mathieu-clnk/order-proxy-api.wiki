@@ -13,7 +13,7 @@ The order management domain contains multiple services to create an order,
 split order to sub-orders for each provider who is involved, return the order operation status to the other APIs,
 track an order with their sub-orders and request other API information to build this order.
 
-![](https://github.com/mathieu-clnk/order-proxy-api/blob/main/doc/diagrams/order-proxy-api-overview.png)
+![Architecture](https://github.com/mathieu-clnk/order-proxy-api/blob/main/doc/diagrams/order-proxy-api-overview.png)
 
 The `order-management-api` communicates with the order-proxy-api to submit, get the status, update the status and cancel an order.
 
